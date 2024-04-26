@@ -11,6 +11,21 @@ class ListNode:
 
 class Solution:
     def deleteDuplicates(self, head: Optional[ListNode]) -> Optional[ListNode]:
+        voidNode = ListNode(0)
+        voidNode.next = head
+        prev = voidNode
+        while head and head.next:
+            if head.val == head.next.val:  # 동일하다면
+                while head and head.next and head.val == head.next.val:  # 같은게 끝날때까지
+                    head = head.next
+                head = head.next  # 다른게 나오면, 같았던 노드는 버리고
+                prev.next = head  # prev 와 head 를 묶어준다.
+            else:
+                prev = prev.next
+                head = head.next
+        return voidNode.next
+
+    def deleteDuplicatesV1(self, head: Optional[ListNode]) -> Optional[ListNode]:
         di = {}
         while head != None:
             if head.val in di:
