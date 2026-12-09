@@ -36,16 +36,18 @@ class Solution:
     def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:
         class TrieNode:
             def __init__(self):
-                self.children: Dict[str, TrieNode] = defaultdict(TrieNode)
-                self.word: str = None
+                self.children = {}
+                self.word = None
 
         class Trie:
             def __init__(self):
                 self.root = TrieNode()
 
-            def insert(self, word: str) -> None:
+            def insert(self, word) -> None:
                 current = self.root
                 for ch in word:
+                    if not ch in current.children:
+                        current.children[ch] = TrieNode()
                     current = current.children[ch]
                 current.word = word
 

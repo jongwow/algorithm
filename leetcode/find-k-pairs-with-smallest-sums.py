@@ -4,21 +4,33 @@ from heapq import *
 
 class Solution:
     def kSmallestPairs(self, nums1: List[int], nums2: List[int], k: int) -> List[List[int]]:
+        pq = []
         result = []
-        priority_queue = []
-        for n in nums1:
-            heappush(priority_queue, [n + nums2[0], 0])
-        while k > 0 and priority_queue:
-            pair = heappop(priority_queue)
-            sum, nums2_idex = pair[0], pair[1]
+        for i in range(min(k, len(nums1))):
+            heappush(pq, (nums1[i]+nums2[0], i, 0))
 
-            result.append([sum - nums2[nums2_idex], nums2[nums2_idex]])
+        while pq and len(result) < k:
+            current_sum, i, j = heappop(pq)
+            result.append([nums1[i], nums2[j]])
 
-            if nums2_idex + 1 < len(nums2):
-                heappush(priority_queue, [
-                         sum - nums2[nums2_idex]+nums2[nums2_idex+1], nums2_idex])
-            k -= 1
-        return result
+            if j + 1 < len(nums2):
+                heappush(pq, (nums1[i]+nums2[j+1], i, j+1))
+        return result[:k]
+
+    # def kSmallestPairs(self, nums1: List[int], nums2: List[int], k: int) -> List[List[int]]:
+    #     result = []
+    #     priority_queue = []
+    #     for n in nums1:
+    #         heappush(priority_queue, [n + nums2[0], 0])
+    #     while k > 0 and priority_queue:
+    #         pair = heappop(priority_queue)
+    #         sum, nums2_idex = pair[0], pair[1]
+    #         result.append([sum - nums2[nums2_idex], nums2[nums2_idex]])
+    #         if nums2_idex + 1 < len(nums2):
+    #             heappush(priority_queue, [
+    #                      sum - nums2[nums2_idex]+nums2[nums2_idex+1], nums2_idex])
+    #         k -= 1
+    #     return result
     # def kSmallestPairs(self, nums1: List[int], nums2: List[int], k: int) -> List[List[int]]:
     #     answer = []
     #     for n in nums1:
@@ -26,7 +38,6 @@ class Solution:
     #             answer.append([n, m])
     #     answer.sort(key=lambda a: a[0]+a[1])
     #     return answer[:k]
-
     # def kSmallestPairs(self, nums1: List[int], nums2: List[int], k: int) -> List[List[int]]:
     #     if k == 0:
     #         return []
@@ -92,7 +103,6 @@ class Solution:
     #             left += 1
     #     print(left, right)
     #     return answer
-
     # def kSmallestPairs_wip(self, nums1: List[int], nums2: List[int], k: int) -> List[List[int]]:
     #     left = 0
     #     right = 0
@@ -121,8 +131,6 @@ class Solution:
     #             answer.append([nums1[left], nums2[right]])
     #             left += 1
     #     return answer
-
-
 tcs = [
     # [[1, 7, 11], [2, 4, 6], 3],
     # [[1, 2], [3], 3],

@@ -20,6 +20,10 @@ class Solution:
         return answer
 
 
+"""
+K 개의 거래에서 i 번째 날ㅔ 우는 이ㄴ dp
+"""
+
 tcs = [
     [7, 1, 5, 3, 6, 4],
     [1, 2, 3, 4, 5],

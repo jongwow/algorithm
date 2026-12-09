@@ -102,4 +102,5 @@
         "postorder",
         "preorder"
     ],
+    "C_Cpp.errorSquiggles": "enabled",
 }
